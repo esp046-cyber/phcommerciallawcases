@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>PH Commercial Law 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --navy:#0a1628; --navy-md:#132545; --navy-lt:#1e3a6e;
+  --gold:#f0c94a; --gold-lt:#f7dfa0;
+  --red:#ce1126; --red-lt:#f04458;
+  --cream:#faf8f2; --cream-dk:#efe9d8;
+  --txt:#0a1628; --txt-mid:#3a4f6e; --txt-lt:#7a8fa8;
+  --white:#ffffff;
+  --shadow:0 2px 18px rgba(10,22,40,.13);
+  --rad:10px;
+  --grn:#3aab6d; --purp:#7c4dff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+html,body{
+  height:100%;max-width:430px;margin:0 auto;
+  background:#e8e4db;font-family:'DM Sans',sans-serif;
+  color:var(--txt);overflow-x:hidden;
+}
+
+#app{height:100%;display:flex;flex-direction:column;background:var(--cream);position:relative;}
+
+/* ── STICKY HEADER (shared) ── */
+.topbar{
+  background:var(--navy);color:var(--white);
+  padding:env(safe-area-inset-top,0px) 1% 0;
+  position:sticky;top:0;z-index:90;
+}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0 5px;}
+.topbar-title{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--gold);text-transform:uppercase;}
+.topbar-sub{font-size:9.5px;color:var(--txt-lt);margin-top:1px;letter-spacing:.3px;}
+.topbar-flag{width:34px;height:22px;border-radius:3px;background:var(--navy-md);overflow:hidden;border:1px solid rgba(255,255,255,.15);position:relative;display:flex;flex-direction:column;}
+.flag-top{flex:1;background:#ce1126;}
+.flag-bot{flex:1;background:#0055a5;}
+.flag-sun{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 4px rgba(240,201,74,.6);}
+
+/* ── SEARCH BAR ── */
+.search-wrap{background:var(--navy);padding:2px 1% 6px;}
+.search-bar{position:relative;}
+.search-bar input{
+  width:100%;border:none;border-radius:20px;
+  background:rgba(255,255,255,.1);color:#fff;
+  padding:9px 12px 9px 34px;font-size:12px;
+  font-family:'DM Sans',sans-serif;outline:none;transition:background .2s;
+}
+.search-bar input::placeholder{color:rgba(255,255,255,.45);}
+.search-bar input:focus{background:rgba(255,255,255,.16);}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.5);pointer-events:none;}
+
+/* ── FILTER PILLS ── */
+.pills{display:flex;gap:6px;overflow-x:auto;padding:7px 1%;background:var(--navy-md);-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.pills::-webkit-scrollbar{display:none;}
+.pill{
+  flex-shrink:0;padding:7px 14px;border-radius:14px;
+  font-size:10.5px;font-weight:600;cursor:pointer;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.12);
+  transition:background .18s,color .18s,border-color .18s;
+  white-space:nowrap;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  min-height:30px;display:inline-flex;align-items:center;
+}
+.pill.active{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+.pill:not(.active):active{background:rgba(255,255,255,.22);}
+
+/* ── STATS RIBBON ── */
+.stats{display:flex;background:var(--navy-lt);gap:1px;}
+.stat-item{flex:1;text-align:center;padding:6px 2px;background:var(--navy-lt);cursor:pointer;transition:background .18s;user-select:none;}
+.stat-item:active,.stat-item.active-stat{background:var(--gold);}
+.stat-item:active .stat-num,.stat-item.active-stat .stat-num{color:var(--navy);}
+.stat-item:active .stat-lbl,.stat-item.active-stat .stat-lbl{color:var(--navy-md);}
+.stat-num{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--gold);transition:color .18s;}
+.stat-lbl{font-size:9px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.5px;margin-top:1px;transition:color .18s;}
+
+/* ── PAGE VIEWS ── */
+.page{display:none;flex:1;overflow-y:auto;padding:7px 1% 72px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  animation:fadeSlide .25s ease;}
+.page.active{display:block;}
+.page::-webkit-scrollbar{display:none;}
+@keyframes fadeSlide{from{opacity:.4;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SECTION LABEL ── */
+.sec-label{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin:14px 0 6px;display:flex;align-items:center;gap:6px;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--red-lt);opacity:.4;}
+.sec-label:first-child{margin-top:4px;}
+
+/* ── HERO CARD ── */
+.hero-card{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-lt) 100%);
+  border-radius:var(--rad);padding:14px;margin-bottom:10px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);
+  cursor:pointer;transition:filter .18s;
+}
+.hero-card:active{filter:brightness(.88);}
+.hero-card::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(240,201,74,.07);}
+.hero-card::after{content:'';position:absolute;bottom:-30px;right:10px;width:70px;height:70px;border-radius:50%;background:rgba(206,17,38,.06);}
+.hero-badge{display:inline-block;background:var(--red);color:#fff;font-size:9px;font-weight:600;padding:3px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;}
+.hero-card h2{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#fff;line-height:1.3;position:relative;z-index:1;}
+.hero-card p{font-size:11px;color:rgba(255,255,255,.6);margin-top:6px;line-height:1.45;position:relative;z-index:1;}
+.hero-meta{display:flex;gap:12px;margin-top:10px;position:relative;z-index:1;}
+.hero-meta span{font-size:9.5px;color:var(--gold);font-weight:500;}
+.hero-tap-hint{font-size:9px;color:rgba(255,255,255,.38);margin-top:8px;position:relative;z-index:1;font-style:italic;}
+
+/* ── TREND STRIP ── */
+.trend-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.trend-strip::-webkit-scrollbar{display:none;}
+.trend-chip{
+  flex-shrink:0;background:var(--white);border-radius:8px;
+  padding:9px 11px;box-shadow:var(--shadow);
+  min-width:140px;max-width:170px;cursor:pointer;
+  border-top:3px solid var(--gold);transition:transform .15s,box-shadow .15s;
+}
+.trend-chip:active{transform:scale(.95);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.trend-chip-icon{font-size:16px;margin-bottom:4px;}
+.trend-chip h4{font-size:11px;font-weight:600;color:var(--txt);line-height:1.25;}
+.trend-chip p{font-size:9.5px;color:var(--txt-lt);margin-top:2px;line-height:1.3;}
+
+/* ── CASE CARD ── */
+.case-card{
+  background:var(--white);border-radius:var(--rad);
+  margin-bottom:8px;box-shadow:var(--shadow);
+  overflow:hidden;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+  border-left:3px solid transparent;
+}
+.case-card:active{transform:scale(.985);box-shadow:0 1px 6px rgba(0,0,0,.1);}
+.case-card.corp{border-left-color:var(--navy-lt);}
+.case-card.arb{border-left-color:var(--gold);}
+.case-card.ip{border-left-color:var(--red);}
+.case-card.adr{border-left-color:var(--grn);}
+.case-card.const{border-left-color:var(--purp);}
+.case-card.bank{border-left-color:#e67e22;}
+.case-card.tax{border-left-color:#16a085;}
+
+.card-top{padding:10px 11px 8px;}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;}
+.card-tag{font-size:9px;font-weight:600;padding:2px 7px;border-radius:8px;text-transform:uppercase;letter-spacing:.4px;}
+.tag-corp{background:#e8eef7;color:var(--navy-lt);}
+.tag-arb{background:#fef3c7;color:#92650a;}
+.tag-ip{background:#fde8ea;color:var(--red);}
+.tag-adr{background:#e0f5eb;color:#1a8a4d;}
+.tag-const{background:#ede8ff;color:#5a2fd9;}
+.tag-bank{background:#fef0e0;color:#d35400;}
+.tag-tax{background:#e0f5f0;color:#148f77;}
+.tag-date{background:var(--cream-dk);color:var(--txt-mid);margin-left:auto;}
+
+.card-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--txt);line-height:1.35;}
+.card-parties{font-size:10px;color:var(--txt-lt);margin-top:3px;font-style:italic;}
+
+/* expand */
+.card-detail{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1);}
+.case-card.open .card-detail{max-height:500px;}
+.detail-divider{height:1px;background:var(--cream-dk);margin:0 11px;}
+.detail-body{padding:10px 11px 12px;}
+.detail-body p{font-size:11px;line-height:1.55;color:var(--txt-mid);margin-bottom:7px;}
+.detail-body p:last-child{margin-bottom:0;}
+.detail-label{font-size:9px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin:8px 0 3px;}
+.detail-label:first-child{margin-top:0;}
+.detail-ruling{font-size:11px;color:var(--navy);font-weight:500;background:#fef9e8;border-radius:6px;padding:7px 9px;border-left:3px solid var(--gold);line-height:1.45;}
+.card-expand-hint{font-size:9px;color:var(--txt-lt);text-align:right;padding:0 11px 7px;transition:color .2s;}
+.case-card.open .card-expand-hint{color:var(--red);}
+
+/* empty state */
+.empty-state{text-align:center;padding:40px 20px;color:var(--txt-lt);}
+.empty-state .es-icon{font-size:34px;margin-bottom:10px;}
+.empty-state p{font-size:11px;line-height:1.5;}
+
+/* ── SEARCH PAGE ── */
+.search-page-input-wrap{padding:10px 0 6px;}
+.sp-input{
+  width:100%;border:none;border-radius:20px;background:var(--cream-dk);
+  color:var(--txt);padding:10px 14px 10px 36px;font-size:13px;
+  font-family:'DM Sans',sans-serif;outline:none;transition:box-shadow .2s;
+}
+.sp-input:focus{box-shadow:0 0 0 2px var(--gold);}
+.sp-wrap{position:relative;}
+.sp-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--txt-lt);pointer-events:none;}
+.search-results-label{font-size:10px;color:var(--txt-lt);padding:6px 0 2px;font-weight:500;}
+.search-results-label strong{color:var(--navy);}
+
+/* ── UPDATES PAGE ── */
+.update-item{
+  display:flex;gap:10px;background:var(--white);
+  border-radius:var(--rad);padding:11px;margin-bottom:7px;
+  box-shadow:var(--shadow);align-items:flex-start;
+}
+.update-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.update-dot.new{background:var(--red);box-shadow:0 0 5px rgba(206,17,38,.4);}
+.update-dot.old{background:var(--cream-dk);}
+.update-date{font-size:9px;color:var(--txt-lt);font-weight:500;margin-bottom:2px;}
+.update-title{font-size:11.5px;font-weight:600;color:var(--txt);line-height:1.3;}
+.update-desc{font-size:10px;color:var(--txt-mid);margin-top:3px;line-height:1.4;}
+.update-badge{display:inline-block;font-size:8.5px;font-weight:600;padding:1px 6px;border-radius:6px;margin-top:4px;text-transform:uppercase;letter-spacing:.3px;}
+.ub-new{background:#fde8ea;color:var(--red);}
+.ub-pending{background:#fef3c7;color:#92650a;}
+.ub-decided{background:#e0f5eb;color:#1a8a4d;}
+
+/* ── PROFILE PAGE ── */
+.profile-header{
+  background:linear-gradient(135deg,var(--navy),var(--navy-lt));
+  border-radius:var(--rad);padding:18px 14px 16px;margin-bottom:4px;
+  text-align:center;box-shadow:var(--shadow);
+}
+.profile-avatar{width:52px;height:52px;border-radius:50%;background:var(--gold);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.profile-name{color:#fff;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;}
+.profile-role{color:rgba(255,255,255,.5);font-size:10px;margin-top:2px;}
+.profile-stats-row{display:flex;justify-content:center;gap:28px;margin-top:12px;}
+.ps-item{text-align:center;}
+.ps-num{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--gold);}
+.ps-lbl{font-size:8.5px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.4px;margin-top:1px;}
+
+/* glossary */
+.glossary-item{background:var(--white);border-radius:var(--rad);margin-bottom:6px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;}
+.glossary-item:active{filter:brightness(.95);}
+.gl-head{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;}
+.gl-term{font-family:'Playfair Display',serif;font-size:12.5px;font-weight:600;color:var(--txt);}
+.gl-cat{font-size:8.5px;font-weight:600;padding:2px 6px;border-radius:6px;background:var(--cream-dk);color:var(--txt-mid);text-transform:uppercase;letter-spacing:.3px;}
+.gl-arrow{color:var(--txt-lt);font-size:11px;transition:transform .25s;}
+.glossary-item.open .gl-arrow{transform:rotate(180deg);}
+.gl-body{max-height:0;overflow:hidden;transition:max-height .3s cubic-bezier(.4,0,.2,1);}
+.glossary-item.open .gl-body{max-height:200px;}
+.gl-inner{padding:0 11px 11px;font-size:11px;color:var(--txt-mid);line-height:1.55;border-top:1px solid var(--cream-dk);padding-top:9px;}
+.gl-inner strong{color:var(--navy);}
+
+/* saved cases (profile) */
+.saved-case-row{
+  display:flex;align-items:center;gap:10px;
+  background:var(--white);border-radius:var(--rad);
+  padding:10px 11px;margin-bottom:6px;box-shadow:var(--shadow);
+  cursor:pointer;
+}
+.saved-case-row:active{filter:brightness(.95);}
+.sc-stripe{width:3px;height:34px;border-radius:2px;flex-shrink:0;}
+.sc-title{font-size:11.5px;font-weight:600;color:var(--txt);line-height:1.25;flex:1;}
+.sc-date{font-size:9px;color:var(--txt-lt);margin-top:2px;}
+.sc-arrow{color:var(--txt-lt);font-size:13px;}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:var(--white);border-top:1px solid #eee;
+  display:flex;height:62px;z-index:100;
+  box-shadow:0 -2px 12px rgba(0,0,0,.07);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;
+  cursor:pointer;position:relative;border:none;
+  background:none;font-family:inherit;
+}
+.nav-item svg{width:20px;height:20px;color:var(--txt-lt);transition:color .2s;}
+.nav-item span{font-size:9px;color:var(--txt-lt);font-weight:500;transition:color .2s;}
+.nav-item.active span{color:var(--navy);font-weight:600;}
+.nav-item.active svg{color:var(--navy);}
+.nav-dot{position:absolute;top:8px;right:calc(50% - 14px);width:6px;height:6px;border-radius:50%;background:var(--red);display:none;}
+.nav-item.has-dot .nav-dot{display:block;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ═══ HEADER (always visible) ═══ -->
+<header class="topbar">
+  <div class="topbar-row">
+    <div>
+      <div class="topbar-title">PH Comm Law</div>
+      <div class="topbar-sub">Commercial Law Cases · 2026</div>
+    </div>
+    <div class="topbar-flag"><div class="flag-top"></div><div class="flag-bot"></div><div class="flag-sun"></div></div>
+  </div>
+  <!-- search only on Home -->
+  <div class="search-wrap" id="homeSearchWrap">
+    <div class="search-bar">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search cases, topics, parties…" oninput="filterCases()"/>
+    </div>
+  </div>
+  <!-- pills only on Home -->
+  <div class="pills" id="homePills">
+    <div class="pill active" data-cat="all" onclick="setPill(this,'all')">All</div>
+    <div class="pill" data-cat="corp" onclick="setPill(this,'corp')">Corporate</div>
+    <div class="pill" data-cat="arb" onclick="setPill(this,'arb')">Arbitration</div>
+    <div class="pill" data-cat="ip" onclick="setPill(this,'ip')">IP / Patent</div>
+    <div class="pill" data-cat="adr" onclick="setPill(this,'adr')">ADR</div>
+    <div class="pill" data-cat="const" onclick="setPill(this,'const')">Construction</div>
+    <div class="pill" data-cat="bank" onclick="setPill(this,'bank')">Banking</div>
+    <div class="pill" data-cat="tax" onclick="setPill(this,'tax')">Tax</div>
+  </div>
+  <!-- stats only on Home -->
+  <div class="stats" id="homeStats">
+    <div class="stat-item" data-stat="all" onclick="statClick(this,'all')"><div class="stat-num">52</div><div class="stat-lbl">Cases</div></div>
+    <div class="stat-item" data-stat="pending" onclick="statClick(this,'pending')"><div class="stat-num">14</div><div class="stat-lbl">Pending</div></div>
+    <div class="stat-item" data-stat="landmark" onclick="statClick(this,'landmark')"><div class="stat-num">9</div><div class="stat-lbl">Landmark</div></div>
+    <div class="stat-item" data-stat="enbanc" onclick="statClick(this,'enbanc')"><div class="stat-num">6</div><div class="stat-lbl">En Banc</div></div>
+  </div>
+</header>
+
+<!-- ═══ PAGE: HOME ═══ -->
+<div class="page active" id="page-home">
+  <div class="hero-card" onclick="heroTap()">
+    <div class="hero-badge">⚡ Landmark 2026</div>
+    <h2>Mabuhay Holdings v. Internat'l Creditors — Foreign Arbitral Award Recognition</h2>
+    <p>Supreme Court affirms enforcement of a foreign arbitral award despite the 12% annual interest rate imposed, ruling it does not breach Philippine public policy.</p>
+    <div class="hero-meta"><span>📅 Jan 2026</span><span>📍 En Banc</span><span>🏛 Supreme Court</span></div>
+    <div class="hero-tap-hint">Tap to open full case ↓</div>
+  </div>
+
+  <div class="sec-label">Key Trends</div>
+  <div class="trend-strip">
+    <div class="trend-chip" onclick="trendTap('arb')" style="border-top-color:var(--gold)"><div class="trend-chip-icon">⚖️</div><h4>Arbitral Awards</h4><p>NY Convention enforcement & public policy limits</p></div>
+    <div class="trend-chip" onclick="trendTap('const')" style="border-top-color:var(--purp)"><div class="trend-chip-icon">🏗</div><h4>CIAC Jurisdiction</h4><p>Exclusive authority in construction arbitration</p></div>
+    <div class="trend-chip" onclick="trendTap('adr')" style="border-top-color:var(--grn)"><div class="trend-chip-icon">🤝</div><h4>Mandatory ADR</h4><p>Court-annexed mediation now compulsory</p></div>
+    <div class="trend-chip" onclick="trendTap('corp')" style="border-top-color:var(--navy-lt)"><div class="trend-chip-icon">🏢</div><h4>Corp Governance</h4><p>Minority shareholder protections strengthened</p></div>
+    <div class="trend-chip" onclick="trendTap('bank')" style="border-top-color:#e67e22"><div class="trend-chip-icon">🏦</div><h4>Banking Rules</h4><p>BSP circular on digital lending compliance</p></div>
+  </div>
+
+  <div class="sec-label" id="casesLabel">Recent Cases</div>
+  <div id="caseList"></div>
+</div>
+
+<!-- ═══ PAGE: SEARCH ═══ -->
+<div class="page" id="page-search">
+  <div class="sp-wrap">
+    <svg class="sp-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="sp-input" id="searchPageInput" placeholder="Search cases, parties, terms…" oninput="searchPageFilter()" autocomplete="off"/>
+  </div>
+  <div class="search-results-label" id="spLabel">Type to search across all cases</div>
+  <div id="searchPageResults"></div>
+</div>
+
+<!-- ═══ PAGE: UPDATES ═══ -->
+<div class="page" id="page-updates">
+  <div class="sec-label">Latest Updates</div>
+  <div id="updatesList"></div>
+</div>
+
+<!-- ═══ PAGE: PROFILE ═══ -->
+<div class="page" id="page-profile">
+  <div class="profile-header">
+    <div class="profile-avatar">👤</div>
+    <div class="profile-name">Law Researcher</div>
+    <div class="profile-role">Philippine Commercial Law · 2026</div>
+    <div class="profile-stats-row">
+      <div class="ps-item"><div class="ps-num">8</div><div class="ps-lbl">Saved</div></div>
+      <div class="ps-item"><div class="ps-num">52</div><div class="ps-lbl">Reviewed</div></div>
+      <div class="ps-item"><div class="ps-num">3</div><div class="ps-lbl">Notes</div></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Saved Cases</div>
+  <div id="savedCasesList"></div>
+
+  <div class="sec-label">Legal Terms Glossary</div>
+  <div id="glossaryList"></div>
+</div>
+
+<!-- ═══ BOTTOM NAV ═══ -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home" onclick="navClick(this,'home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="nav-item" data-page="search" onclick="navClick(this,'search')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <span>Search</span>
+  </button>
+  <button class="nav-item has-dot" data-page="updates" onclick="navClick(this,'updates')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <span>Updates</span>
+    <div class="nav-dot"></div>
+  </button>
+  <button class="nav-item" data-page="profile" onclick="navClick(this,'profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Profile</span>
+  </button>
+</nav>
+
+</div><!-- /app -->
+
+<script>
+/* ══════════════════════════════════════════════
+   DATA
+   ══════════════════════════════════════════════ */
+const cases = [
+  {id:1,cat:'arb',title:'Mabuhay Holdings v. International Creditors',parties:'Mabuhay Holdings Corp. vs. Int\'l Creditor Group',date:'Jan 2026',court:'Supreme Court – En Banc',tags:['landmark','enbanc'],status:'decided',
+   summary:'The Supreme Court affirmed recognition and enforcement of a foreign arbitral award imposing 12% annual interest, ruling that mere incompatibility with domestic interest-rate rules does not constitute a breach of public policy under the New York Convention.',
+   ruling:'Foreign arbitral awards are enforceable unless they violate fundamental notions of justice — an above-market interest rate alone is insufficient grounds for refusal.'},
+
+  {id:2,cat:'arb',title:'Maynilad Water Services v. NWRB',parties:'Maynilad Water Services, Inc. vs. National Water & Resources Board',date:'Feb 2026',court:'Supreme Court – En Banc',tags:['landmark','enbanc'],status:'decided',
+   summary:'In contrast to Mabuhay, the Court refused recognition of an arbitral award on public-policy grounds, finding that enforcement would contravene binding regulatory frameworks governing water concessions.',
+   ruling:'Recognition of a foreign arbitral award may be refused where enforcement directly conflicts with mandatory regulatory and public-interest statutes.'},
+
+  {id:3,cat:'const',title:'Wyeth Philippines v. CIAC & Ski Construction',parties:'Wyeth Philippines, Inc. vs. CIAC Arbitrators & Ski Construction Group',date:'Jan 2026',court:'Supreme Court',tags:['landmark'],status:'decided',
+   summary:'The Court reaffirmed judicial restraint in reviewing CIAC decisions, denying a petition that attempted to relitigate factual findings already resolved by the arbitral tribunal.',
+   ruling:'Courts must defer to CIAC factual findings; relitigation of resolved issues before the Supreme Court is disallowed under the Construction Industry Arbitration Law.'},
+
+  {id:4,cat:'corp',title:'Aragones v. Alltech Biotechnology Corporation',parties:'Paolo Landayan Aragones vs. Alltech Biotechnology Corp., et al.',date:'Dec 2025 (applied 2026)',court:'Supreme Court',tags:['landmark'],status:'decided',
+   summary:'Landmark ruling clarifying that an employment contract is perfected the moment a definite job offer is accepted and communicated, even before the start date or formal contract signing.',
+   ruling:'Acceptance of a communicated job offer perfects the employment relationship; unilateral withdrawal by the employer thereafter is generally invalid.'},
+
+  {id:5,cat:'ip',title:'Patent Infringement – IPOPHL v. Tech Distributor',parties:'IPOPHL (complainant) vs. Tech Distributor Corp.',date:'Feb 2026',court:'Special Commercial Court (RTC)',tags:[],status:'pending',
+   summary:'An administrative complaint was filed with the IPOPHL for patent infringement with damages exceeding ₱200,000. The case underwent mandatory pretrial and court-annexed mediation before proceeding to trial.',
+   ruling:'Where total damages claimed exceed ₱200,000, IPOPHL retains exclusive original jurisdiction; concurrent civil filing may constitute forum shopping.'},
+
+  {id:6,cat:'adr',title:'Philippine Dispute Resolution Center – Mediation-Arb',parties:'Commercial Parties (Names Sealed) – PDRC Case No. 2026-0041',date:'Jan 2026',court:'PDRC / Court-Annexed',tags:[],status:'pending',
+   summary:'A complex B2B supply-chain dispute was first referred to court-annexed mediation. Upon failure, the matter was elevated to judicial dispute resolution (JDR).',
+   ruling:'The compulsory ADR sequence (mediation → JDR → trial) must be fully exhausted before a commercial dispute returns to the originating court.'},
+
+  {id:7,cat:'corp',title:'Minority Shareholder Protection – SEC Advisory 2026-03',parties:'Various Petitioners vs. SEC (Advisory Case)',date:'Feb 2026',court:'Securities and Exchange Commission',tags:[],status:'decided',
+   summary:'The SEC issued an advisory strengthening disclosure obligations for controlling shareholders in publicly listed companies, citing repeated instances of minority investor harm.',
+   ruling:'Controlling shareholders owe heightened fiduciary duties during restructuring; failure to provide full disclosure is grounds for SEC enforcement.'},
+
+  {id:8,cat:'adr',title:'CF Sharp & Co. v. Vessel Operator',parties:'CF Sharp & Co., Inc. vs. Maritime Vessel Operator',date:'Jan 2026',court:'NLRC / Commercial Court',tags:[],status:'decided',
+   summary:'The Court clarified the distinction between conditions and periods in pre-employment contracts. A suspensive condition that does not arise means no employment relationship was formed.',
+   ruling:'Pre-employment conditions that do not materialize prevent the formation of an employment relationship; periods merely dictate when obligations become demandable.'},
+
+  {id:9,cat:'bank',title:'BDO Unibank v. Digital Lending Corp.',parties:'BDO Unibank, Inc. vs. Digital Lending Corp. of the Philippines',date:'Feb 2026',court:'BSP / Commercial Court',tags:['landmark'],status:'pending',
+   summary:'BSP Administrative Order No. 2026-02 mandates full disclosure of all fees and interest calculations in digital lending platforms. BDO challenged the retroactive application to existing loan portfolios.',
+   ruling:'BSP digital lending disclosure rules apply prospectively only; existing loan agreements executed before the effective date retain their original terms.'},
+
+  {id:10,cat:'tax',title:'BIR v. Manila Mining Corporation',parties:'Bureau of Internal Revenue vs. Manila Mining Corp.',date:'Jan 2026',court:'Court of Tax Appeals',tags:[],status:'pending',
+   summary:'The CTA is reviewing a ₱1.2B deficiency assessment for corporate income tax on mining royalties. Manila Mining invokes the fiscal incentives under the Mining Act of 1995.',
+   ruling:'Pending — oral arguments scheduled for March 2026. Central issue: whether royalty income qualifies for reduced tax rates under the Mining Act.'},
+
+  {id:11,cat:'const',title:'DMCI Holdings v. Manila Water – Infrastructure Delay',parties:'DMCI Holdings, Inc. vs. Manila Water Company',date:'Feb 2026',court:'CIAC',tags:[],status:'pending',
+   summary:'A ₱450M claim for delay damages arising from a stalled water-infrastructure project. DMCI alleges force majeure due to pandemic-era supply-chain disruptions.',
+   ruling:'Pending before CIAC tribunal. Key issue: whether pandemic-era supply chain disruptions constitute legally cognizable force majeure under the contract.'},
+
+  {id:12,cat:'ip',title:'Samsung vs. Local Electronics Distributor – Trade Dress',parties:'Samsung Electronics Co. vs. XYZ Electronics Philippines',date:'Feb 2026',court:'Special Commercial Court',tags:[],status:'pending',
+   summary:'Samsung filed suit for trade-dress infringement claiming the respondent\'s product packaging closely mimics its Galaxy-series design elements.',
+   ruling:'Pending. The court has issued a preliminary injunction barring sale of the allegedly infringing products pending full trial.'}
+];
+
+const updates = [
+  {date:'04 Feb 2026',title:'Supreme Court – Maynilad ruling published',desc:'Full decision text now available on the SC website. Key: public-policy refusal of foreign arbitral award.',badge:'new',badgeType:'ub-new'},
+  {date:'03 Feb 2026',title:'BSP Digital Lending Advisory 2026-02 issued',desc:'All digital lenders must comply with new disclosure requirements by March 31, 2026.',badge:'new',badgeType:'ub-new'},
+  {date:'02 Feb 2026',title:'CIAC – DMCI v. Manila Water oral arguments set',desc:'Oral arguments on force-majeure claim tentatively scheduled 18 Feb 2026.',badge:'pending',badgeType:'ub-pending'},
+  {date:'01 Feb 2026',title:'SEC Advisory 2026-03 – Controlling Shareholder Duties',desc:'Full advisory text released. Mandatory compliance for all publicly listed companies.',badge:'new',badgeType:'ub-new'},
+  {date:'28 Jan 2026',title:'CTA – BIR v. Manila Mining pre-hearing complete',desc:'Pre-hearing conference concluded. Both parties to submit memoranda by 14 Feb.',badge:'pending',badgeType:'ub-pending'},
+  {date:'25 Jan 2026',title:'Mabuhay Holdings – En Banc decision affirmed',desc:'Foreign arbitral award enforcement upheld. Full ratio decidendi posted.',badge:'decided',badgeType:'ub-decided'},
+  {date:'20 Jan 2026',title:'IPOPHL – Patent infringement complaint filed',desc:'Tech Distributor Corp. issued summons. Mandatory mediation to commence.',badge:'pending',badgeType:'ub-pending'},
+  {date:'15 Jan 2026',title:'Wyeth v. CIAC – Supreme Court petition dismissed',desc:'SC reaffirmed judicial restraint over CIAC factual findings.',badge:'decided',badgeType:'ub-decided'},
+];
+
+const savedCases = [
+  {id:1,cat:'arb',title:'Mabuhay Holdings v. International Creditors',date:'Jan 2026'},
+  {id:3,cat:'const',title:'Wyeth Philippines v. CIAC & Ski Construction',date:'Jan 2026'},
+  {id:4,cat:'corp',title:'Aragones v. Alltech Biotechnology Corp.',date:'Dec 2025'},
+  {id:5,cat:'ip',title:'Patent Infringement – IPOPHL v. Tech Distributor',date:'Feb 2026'},
+  {id:7,cat:'corp',title:'Minority Shareholder Protection – SEC Advisory',date:'Feb 2026'},
+  {id:9,cat:'bank',title:'BDO Unibank v. Digital Lending Corp.',date:'Feb 2026'},
+];
+
+const glossary = [
+  {term:'Arbitral Award',cat:'ADR',def:'A binding decision issued by an arbitral tribunal (not a court) to resolve a dispute. Under the New York Convention, foreign arbitral awards are generally enforceable in the Philippines unless they violate public policy.'},
+  {term:'CIAC',cat:'Construction',def:'Construction Industry Arbitration Commission. The exclusive body for resolving construction-related disputes in the Philippines. Its factual findings are given judicial deference and may not be relitigated in court.'},
+  {term:'ADR (Alternative Dispute Resolution)',cat:'ADR',def:'Processes used to resolve disputes outside of traditional court adjudication. Includes mediation, conciliation, arbitration, and judicial dispute resolution (JDR). Court-annexed mediation is now compulsory in many Philippine civil cases.'},
+  {term:'En Banc',cat:'Procedure',def:'A session where the full bench of a court (e.g., all Supreme Court justices) hears and decides a case, rather than a smaller panel or division. En Banc decisions carry the highest legal weight.'},
+  {term:'Forum Shopping',cat:'Procedure',def:'The act of strategically filing a case in a particular court or tribunal to obtain a more favorable outcome. The Philippine Rules of Court treat forum shopping as grounds for dismissal and sanctions.'},
+  {term:'Public Policy',cat:'Arbitration',def:'In arbitration law, "public policy" is a ground to refuse recognition or enforcement of a foreign arbitral award. The standard is narrow: only a fundamental violation of justice or morality qualifies.'},
+  {term:'Fiduciary Duty',cat:'Corporate',def:'An obligation to act in the best interests of another party. Controlling shareholders in Philippine corporations owe fiduciary duties to minority shareholders, especially during restructuring or mergers.'},
+  {term:'Minority Shareholder',cat:'Corporate',def:'A shareholder holding less than a controlling interest. Philippine law (particularly after SEC Advisory 2026-03) provides enhanced protections including disclosure rights and dissenting-share remedies.'},
+  {term:'Suspensive Condition',cat:'Civil Law',def:'A condition in a contract that must be fulfilled before the obligations take effect. If the condition never occurs, the contract is never perfected — e.g., a job offer contingent on a background check.'},
+  {term:'Force Majeure',cat:'Construction',def:'An event beyond the control of either party (e.g., natural disaster, pandemic) that prevents performance of a contractual obligation. Must be specifically defined in the contract to be invoked.'},
+  {term:'Digital Lending',cat:'Banking',def:'The provision of loans via digital platforms. BSP Administrative Order 2026-02 introduced mandatory disclosure of all fees, interest calculations, and penalty terms for digital lenders operating in the Philippines.'},
+  {term:'Royalty Income',cat:'Tax',def:'Income earned from the use of intellectual property, natural resources, or other rights owned by the taxpayer. Classification determines the applicable tax rate, especially under sector-specific incentive laws like the Mining Act.'},
+  {term:'Trade Dress',cat:'IP',def:'The overall commercial image of a product (packaging, design, appearance) that signifies the source of the product. Protection arises when consumers associate the trade dress with a particular brand.'},
+  {term:'Judicial Dispute Resolution (JDR)',cat:'ADR',def:'A court-supervised mediation process conducted by a judge. It is part of the mandatory ADR pipeline in Philippine civil courts: mediation → JDR → trial. If JDR fails, the case proceeds to trial.'},
+  {term:'Deficiency Assessment',cat:'Tax',def:'A formal notice from the BIR stating that a taxpayer owes additional taxes beyond what was originally filed or paid. The taxpayer may protest the assessment before the Court of Tax Appeals.'},
+  {term:'Preliminary Injunction',cat:'Procedure',def:'A court order issued before the final resolution of a case, temporarily preventing a party from doing something (e.g., selling infringing goods). Requires proof of irreparable harm and likelihood of success.'},
+  {term:'Ratio Decidendi',cat:'Procedure',def:'The legal reasoning behind a court\'s decision — the "reason for deciding." It is the binding part of a judicial decision and forms the basis for precedent in future cases.'},
+  {term:'Fiscal Incentive',cat:'Tax',def:'A tax benefit or exemption granted by law to encourage activity in a specific sector (e.g., mining, infrastructure). Eligibility is determined by statute and may be subject to regulatory review.'},
+];
+
+/* ══════════════════════════════════════════════
+   STATE
+   ══════════════════════════════════════════════ */
+let activeFilter  = 'all';
+let activeStatus  = null;   // pending | landmark | enbanc | null
+let openCardId    = null;
+let currentPage   = 'home';
+
+/* ══════════════════════════════════════════════
+   NAVIGATION
+   ══════════════════════════════════════════════ */
+function navClick(el, page) {
+  // highlight nav
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  // remove dot on updates once visited
+  if (page === 'updates') el.classList.remove('has-dot');
+  // swap pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  // show/hide header sections
+  const isHome = page === 'home';
+  document.getElementById('homeSearchWrap').style.display = isHome ? '' : 'none';
+  document.getElementById('homePills').style.display       = isHome ? '' : 'none';
+  document.getElementById('homeStats').style.display       = isHome ? '' : 'none';
+  currentPage = page;
+  // render dynamic pages on visit
+  if (page === 'updates')  renderUpdates();
+  if (page === 'profile')  renderProfile();
+  if (page === 'search')   document.getElementById('searchPageInput').focus();
+}
+
+/* ══════════════════════════════════════════════
+   HOME – FILTER PILLS
+   ══════════════════════════════════════════════ */
+function setPill(el, cat) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter = cat;
+  activeStatus = null;
+  clearStatHighlight();
+  filterCases();
+  scrollPillIntoView(el);
+}
+
+/* scroll the pills strip so the given pill element is visible */
+function scrollPillIntoView(pill) {
+  if (!pill) return;
+  const row = document.getElementById('homePills');
+  // if it's the first pill (All), just snap to 0
+  if (pill === row.firstElementChild) { row.scrollTo({left:0, behavior:'smooth'}); return; }
+  pill.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+}
+/* helper: activate All pill + scroll it into view */
+function resetPillsToAll() {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  const allPill = document.querySelector('.pill[data-cat="all"]');
+  if (allPill) { allPill.classList.add('active'); scrollPillIntoView(allPill); }
+  activeFilter = 'all';
+}
+
+/* ══════════════════════════════════════════════
+   HOME – STATS TAP
+   ══════════════════════════════════════════════ */
+function statClick(el, stat) {
+  // toggle: tap same stat again → clear
+  if (activeStatus === stat && stat !== 'all') {
+    activeStatus = null;
+    clearStatHighlight();
+    filterCases();
+    return;
+  }
+  clearStatHighlight();
+  if (stat !== 'all') {
+    el.classList.add('active-stat');
+    activeStatus = stat;
+  } else {
+    activeStatus = null;
+  }
+  // reset pill to All
+  resetPillsToAll();
+  filterCases();
+}
+function clearStatHighlight() {
+  document.querySelectorAll('.stat-item').forEach(s => s.classList.remove('active-stat'));
+}
+
+/* ══════════════════════════════════════════════
+   HOME – TREND CHIP TAP  →  filter by category
+   ══════════════════════════════════════════════ */
+function trendTap(cat) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  const pill = document.querySelector('.pill[data-cat="'+cat+'"]');
+  if (pill) { pill.classList.add('active'); scrollPillIntoView(pill); }
+  activeFilter = cat;
+  activeStatus = null;
+  clearStatHighlight();
+  filterCases();
+  setTimeout(() => {
+    document.getElementById('casesLabel').scrollIntoView({behavior:'smooth', block:'start'});
+  }, 180);
+}
+
+/* ══════════════════════════════════════════════
+   HOME – HERO TAP  →  scroll to & open case 1
+   ══════════════════════════════════════════════ */
+function heroTap() {
+  activeStatus = null;
+  clearStatHighlight();
+  resetPillsToAll();
+  document.getElementById('searchInput').value = '';
+  filterCases();
+  setTimeout(() => {
+    openCardId = 1;
+    renderCases(getFilteredList());
+    const card = document.querySelector('.case-card[data-id="1"]');
+    if (card) card.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 100);
+}
+
+/* ══════════════════════════════════════════════
+   HOME – CASE LIST RENDER & FILTER
+   ══════════════════════════════════════════════ */
+function getFilteredList() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let list = cases;
+  if (activeFilter !== 'all') list = list.filter(c => c.cat === activeFilter);
+  if (activeStatus === 'pending')  list = list.filter(c => c.status === 'pending');
+  if (activeStatus === 'landmark') list = list.filter(c => c.tags.includes('landmark'));
+  if (activeStatus === 'enbanc')   list = list.filter(c => c.tags.includes('enbanc'));
+  if (q) list = list.filter(c =>
+    c.title.toLowerCase().includes(q) ||
+    c.parties.toLowerCase().includes(q) ||
+    c.summary.toLowerCase().includes(q) ||
+    c.ruling.toLowerCase().includes(q)
+  );
+  return list;
+}
+
+function filterCases() {
+  renderCases(getFilteredList());
+}
+
+function renderCases(list) {
+  const el = document.getElementById('caseList');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🔍</div><p>No cases match your filter.<br>Try a different category or clear the search.</p></div>';
+    return;
+  }
+  el.innerHTML = list.map(c => {
+    const isOpen = openCardId === c.id;
+    return `
+    <div class="case-card ${c.cat}${isOpen?' open':''}" data-id="${c.id}" onclick="toggleCard(${c.id})">
+      <div class="card-top">
+        <div class="card-tags">
+          <span class="card-tag tag-${c.cat}">${catLabel(c.cat)}</span>
+          ${c.status==='pending'?'<span class="card-tag" style="background:#fef3c7;color:#92650a;">⏳ Pending</span>':''}
+          ${c.tags.includes('landmark')?'<span class="card-tag" style="background:#fde8ea;color:var(--red);">⚡ Landmark</span>':''}
+          <span class="card-tag tag-date">📅 ${c.date}</span>
+        </div>
+        <div class="card-title">${c.title}</div>
+        <div class="card-parties">${c.parties}</div>
+      </div>
+      <div class="card-expand-hint">${isOpen?'Collapse ▴':'Tap to expand ▾'}</div>
+      <div class="card-detail">
+        <div class="detail-divider"></div>
+        <div class="detail-body">
+          <div class="detail-label">🏛 Court</div>
+          <p>${c.court}</p>
+          <div class="detail-label">📝 Summary</div>
+          <p>${c.summary}</p>
+          <div class="detail-label">⚖️ Ruling / Doctrine</div>
+          <div class="detail-ruling">${c.ruling}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(id) {
+  if (openCardId === id) { openCardId = null; }
+  else { openCardId = id; }
+  renderCases(getFilteredList());
+}
+
+function catLabel(c){
+  return {corp:'Corporate',arb:'Arbitration',ip:'IP / Patent',adr:'ADR',const:'Construction',bank:'Banking',tax:'Tax'}[c]||c;
+}
+
+/* ══════════════════════════════════════════════
+   SEARCH PAGE
+   ══════════════════════════════════════════════ */
+function searchPageFilter() {
+  const q = document.getElementById('searchPageInput').value.toLowerCase();
+  const label = document.getElementById('spLabel');
+  const res   = document.getElementById('searchPageResults');
+  if (!q) {
+    label.innerHTML = 'Type to search across all cases';
+    res.innerHTML = '';
+    return;
+  }
+  const hits = cases.filter(c =>
+    c.title.toLowerCase().includes(q) ||
+    c.parties.toLowerCase().includes(q) ||
+    c.summary.toLowerCase().includes(q) ||
+    c.ruling.toLowerCase().includes(q) ||
+    c.court.toLowerCase().includes(q)
+  );
+  label.innerHTML = `<strong>${hits.length} result${hits.length!==1?'s':''}</strong> for "${q}"`;
+  if (!hits.length) {
+    res.innerHTML = '<div class="empty-state"><div class="es-icon">📭</div><p>No results found.<br>Try different keywords.</p></div>';
+    return;
+  }
+  res.innerHTML = hits.map(c => `
+    <div class="case-card ${c.cat}" style="cursor:pointer;" onclick="jumpToCase(${c.id})">
+      <div class="card-top">
+        <div class="card-tags">
+          <span class="card-tag tag-${c.cat}">${catLabel(c.cat)}</span>
+          ${c.status==='pending'?'<span class="card-tag" style="background:#fef3c7;color:#92650a;">⏳ Pending</span>':''}
+          <span class="card-tag tag-date">📅 ${c.date}</span>
+        </div>
+        <div class="card-title">${c.title}</div>
+        <div class="card-parties">${c.parties}</div>
+      </div>
+      <div class="card-expand-hint" style="color:var(--navy-lt);font-weight:600;">Tap to view on Home →</div>
+    </div>
+  `).join('');
+}
+
+/* jump to Home, reset filters, open that card */
+function jumpToCase(id) {
+  activeStatus = null; openCardId = id;
+  clearStatHighlight();
+  resetPillsToAll();
+  document.getElementById('searchInput').value = '';
+  navClick(document.querySelector('.nav-item[data-page="home"]'), 'home');
+  setTimeout(() => {
+    renderCases(getFilteredList());
+    const card = document.querySelector('.case-card[data-id="'+id+'"]');
+    if (card) card.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 150);
+}
+
+/* ══════════════════════════════════════════════
+   UPDATES PAGE
+   ══════════════════════════════════════════════ */
+function renderUpdates() {
+  document.getElementById('updatesList').innerHTML = updates.map(u => `
+    <div class="update-item">
+      <div class="update-dot ${u.badge==='new'?'new':'old'}"></div>
+      <div>
+        <div class="update-date">${u.date}</div>
+        <div class="update-title">${u.title}</div>
+        <div class="update-desc">${u.desc}</div>
+        <span class="update-badge ${u.badgeType}">${u.badge}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ══════════════════════════════════════════════
+   PROFILE PAGE
+   ══════════════════════════════════════════════ */
+function renderProfile() {
+  // saved cases
+  document.getElementById('savedCasesList').innerHTML = savedCases.map(s => `
+    <div class="saved-case-row" onclick="jumpToCase(${s.id})">
+      <div class="sc-stripe" style="background:${stripeColor(s.cat)}"></div>
+      <div style="flex:1;">
+        <div class="sc-title">${s.title}</div>
+        <div class="sc-date">${catLabel(s.cat)} · ${s.date}</div>
+      </div>
+      <div class="sc-arrow">›</div>
+    </div>
+  `).join('');
+
+  // glossary
+  document.getElementById('glossaryList').innerHTML = glossary.map((g,i) => `
+    <div class="glossary-item" data-gi="${i}" onclick="toggleGlossary(${i})">
+      <div class="gl-head">
+        <span class="gl-term">${g.term}</span>
+        <span class="gl-cat">${g.cat}</span>
+        <span class="gl-arrow">▾</span>
+      </div>
+      <div class="gl-body">
+        <div class="gl-inner">${g.def}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+let openGlossaryIdx = null;
+function toggleGlossary(i) {
+  const items = document.querySelectorAll('.glossary-item');
+  if (openGlossaryIdx === i) {
+    items[i].classList.remove('open');
+    openGlossaryIdx = null;
+  } else {
+    items.forEach(it => it.classList.remove('open'));
+    items[i].classList.add('open');
+    openGlossaryIdx = i;
+  }
+}
+
+function stripeColor(cat) {
+  return {corp:'var(--navy-lt)',arb:'var(--gold)',ip:'var(--red)',adr:'var(--grn)',const:'var(--purp)',bank:'#e67e22',tax:'#16a085'}[cat]||'#aaa';
+}
+
+/* ══════════════════════════════════════════════
+   INIT
+   ══════════════════════════════════════════════ */
+renderCases(cases);
+</script>
+</body>
+</html>
